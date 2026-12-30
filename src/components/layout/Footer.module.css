@@ -1,0 +1,64 @@
+.footer { padding-top: var(--section); overflow: clip; }
+
+.top {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 56px 80px;
+  padding-bottom: 72px;
+  border-bottom: 1px solid var(--hair);
+}
+.statement { display: grid; gap: 32px; justify-items: start; align-content: start; }
+.big {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(34px, 3.6vw, 56px);
+  line-height: 1.04;
+  letter-spacing: -.04em;
+  max-width: 12ch;
+}
+
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr); gap: 32px; }
+.cols h2 { margin-bottom: 18px; }
+.cols ul { display: grid; gap: 4px; }
+.cols a {
+  display: inline-block;
+  padding: 5px 0;
+  color: color-mix(in srgb, var(--fg) 82%, var(--bg));
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  transition: color .25s var(--ease-out);
+}
+.cols a:hover { color: var(--fg); }
+
+/* The wordmark fills the full width; letters rise 55ms apart */
+.wordmark { margin-top: clamp(40px, 5vw, 72px); }
+.letters {
+  display: flex;
+  justify-content: center;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: min(10.2vw, 300px);
+  line-height: .82;
+  letter-spacing: -.06em;
+  white-space: nowrap;
+  padding-right: .06em;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 28px 32px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.bottom a:hover { color: var(--fg); }
+
+@media (max-width: 1099px) {
+  .top { grid-template-columns: 1fr; }
+  .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 459px) {
+  .cols { grid-template-columns: 1fr; }
+}

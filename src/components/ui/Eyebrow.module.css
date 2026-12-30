@@ -1,0 +1,32 @@
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.dot::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: currentColor;
+  color: inherit;
+  opacity: .35;
+  animation: breathe 3.4s ease-in-out infinite;
+}
+.accent { color: var(--accent); }
+.live { background: var(--open); color: var(--open); }
+[data-ground='accent'] .accent { background: var(--white); color: var(--white); }
+
+@keyframes breathe {
+  0%, 100% { transform: scale(.5); opacity: 0; }
+  50% { transform: scale(1); opacity: .35; }
+}

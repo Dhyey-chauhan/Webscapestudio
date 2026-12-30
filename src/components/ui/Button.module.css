@@ -1,0 +1,103 @@
+.button {
+  --h: 52px;
+  --circle: 36px;
+  position: relative;
+  isolation: isolate; /* keeps the fill above the parent's background */
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: var(--h);
+  padding: 0 calc((var(--h) - var(--circle)) / 2) 0 24px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--b-bg);
+  color: var(--b-fg);
+  box-shadow: inset 0 0 0 1px var(--b-line, transparent);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  translate: var(--mx, 0) var(--my, 0);
+  transition:
+    color .6s var(--ease-out),
+    translate .8s var(--ease-spring);
+}
+.button[data-magnet='on'] { transition: color .6s var(--ease-out), translate .35s var(--ease-out); }
+.button:disabled { cursor: progress; opacity: .7; }
+
+.fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--b-fill);
+  clip-path: circle(0 at var(--bx, 50%) var(--by, 50%));
+  transition: clip-path .6s cubic-bezier(.3, .8, .25, 1);
+}
+.button:is(:hover, :focus-visible) .fill {
+  clip-path: circle(160% at var(--bx, 50%) var(--by, 50%));
+}
+.button:is(:hover, :focus-visible) { color: var(--b-hover); }
+
+.icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--circle);
+  height: var(--circle);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--b-fg);
+  color: var(--b-arrow, var(--b-bg));
+  transition: background .6s var(--ease-out), color .6s var(--ease-out);
+}
+.button:is(:hover, :focus-visible) .icon {
+  background: var(--b-hover);
+  color: var(--b-fill);
+}
+
+.arrows { position: relative; width: 14px; height: 14px; }
+.arrows svg {
+  position: absolute;
+  inset: 0;
+  transition: translate .5s var(--ease-slide);
+}
+.arrows svg:last-child { translate: -150% 150%; }
+.button:is(:hover, :focus-visible) .arrows svg:first-child { translate: 150% -150%; }
+.button:is(:hover, :focus-visible) .arrows svg:last-child { translate: 0 0; }
+
+/* Types */
+.solid {
+  --b-bg: var(--accent); --b-fg: var(--white);
+  --b-fill: var(--fg); --b-hover: var(--bg);
+}
+:global([data-ground='accent']) .solid {
+  --b-bg: var(--white); --b-fg: var(--ink);
+  --b-fill: var(--ink); --b-hover: var(--white);
+}
+.ink {
+  --b-bg: var(--fg); --b-fg: var(--bg);
+  --b-fill: var(--accent); --b-hover: var(--white);
+}
+:global([data-ground='accent']) .ink { --b-fill: var(--white); --b-hover: var(--ink); }
+/* A paper card inside the blue section uses the normal colours again */
+:global([data-ground='accent']) :global([data-ground]:not([data-ground='accent'])) .solid {
+  --b-bg: var(--accent); --b-fg: var(--white);
+  --b-fill: var(--fg); --b-hover: var(--bg);
+}
+:global([data-ground='accent']) :global([data-ground]:not([data-ground='accent'])) .ink {
+  --b-fill: var(--accent); --b-hover: var(--white);
+}
+.ghost {
+  --b-bg: transparent; --b-fg: var(--fg); --b-line: var(--hair); --b-arrow: var(--bg);
+  --b-fill: var(--fg); --b-hover: var(--bg);
+}
+
+/* Sizes */
+.sm { --h: 42px; --circle: 30px; padding-left: 18px; gap: 10px; }
+
+@media (pointer: coarse) {
+  .button { --h: 50px; font-size: 14px; }
+  .sm { --h: 44px; }
+}

@@ -1,0 +1,7 @@
+.page {
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: calc(var(--header) + 40px) 80px;
+}
+.title { margin: 20px 0 40px; max-width: 12ch; }
