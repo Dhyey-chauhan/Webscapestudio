@@ -4,7 +4,7 @@ import { clamp01 } from '@/lib/motion/approach';
 import { useProgress } from '@/lib/motion/useProgress';
 import styles from './Work.module.css';
 
-const PILED = '(min-width: 810px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)';
+const PILED = '(min-width: 960px) and (min-height: 761px) and (prefers-reduced-motion: no-preference)';
 
 /**
  * position: sticky piles the cards. This only fades the text of a card

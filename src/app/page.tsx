@@ -5,11 +5,11 @@ import { Contact } from '@/components/home/Contact';
 import { Hero } from '@/components/home/Hero';
 import { Process } from '@/components/home/Process';
 import { Services } from '@/components/home/Services';
-import { Team } from '@/components/home/Team';
 import { Technology } from '@/components/home/Technology';
 import { WhatYouGet } from '@/components/home/WhatYouGet';
 import { Why } from '@/components/home/Why';
 import { Work } from '@/components/home/Work';
+import { Buddy } from '@/components/layout/Buddy';
 import { site } from '@/content/site';
 
 const organization = {
@@ -26,23 +26,25 @@ const organization = {
 // Section order and grounds: ui_design.md section 2.
 export default function Home() {
   return (
-    <main id="main">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, '\\u003c') }}
-      />
-      <Hero />
-      <About />
-      <Challenge />
-      <Services />
-      <WhatYouGet />
-      <Process />
-      <Technology />
-      <Work />
-      <Why />
-      <Team />
-      <Beyond />
-      <Contact />
-    </main>
+    <>
+      <main id="main">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, '\\u003c') }}
+        />
+        <Hero />
+        <About />
+        <Challenge />
+        <Services />
+        <WhatYouGet />
+        <Process />
+        <Technology />
+        <Work />
+        <Why />
+        <Beyond />
+        <Contact />
+      </main>
+      <Buddy />
+    </>
   );
 }

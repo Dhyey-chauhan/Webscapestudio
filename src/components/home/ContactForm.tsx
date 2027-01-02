@@ -4,6 +4,7 @@ import { sendEnquiry } from '@/app/actions/contact';
 import { Button } from '@/components/ui/Button';
 import { site } from '@/content/site';
 import { checkEnquiry, needs } from '@/lib/enquiry';
+import { ContactIcon } from './ContactIcon';
 import styles from './Contact.module.css';
 
 type Status = 'idle' | 'sending' | 'sent' | 'failed' | 'limited';
@@ -11,7 +12,9 @@ type Fields = { need: string; name: string; email: string; message: string; comp
 
 const empty: Fields = { need: '', name: '', email: '', message: '', company: '' };
 
-export function ContactForm({ button, next }: { button: string; next: string }) {
+type Props = { title: string; text: string; button: string; next: string };
+
+export function ContactForm({ title, text, button, next }: Props) {
   const [fields, setFields] = useState<Fields>(empty);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>('idle');
@@ -103,6 +106,11 @@ export function ContactForm({ button, next }: { button: string; next: string }) 
       method="post"
       encType="text/plain"
     >
+      <div className={styles.formHead}>
+        <h3 className={styles.formTitle}>{title}</h3>
+        <p className="t-body t-muted">{text}</p>
+      </div>
+
       <fieldset className={styles.needs} aria-describedby={errors.need ? 'need-error' : undefined}>
         <legend className={styles.legend}>What do you need?</legend>
         <div className={styles.choices}>
@@ -115,7 +123,10 @@ export function ContactForm({ button, next }: { button: string; next: string }) 
                 checked={fields.need === n}
                 onChange={() => set('need')(n)}
               />
-              <span>{n}</span>
+              <span>
+                <ContactIcon name={n} />
+                {n}
+              </span>
             </label>
           ))}
         </div>
@@ -128,6 +139,7 @@ export function ContactForm({ button, next }: { button: string; next: string }) 
           <input
             name="name"
             autoComplete="name"
+            placeholder="Your full name"
             value={fields.name}
             onChange={(e) => set('name')(e.target.value)}
             aria-invalid={!!errors.name || undefined}
@@ -142,6 +154,7 @@ export function ContactForm({ button, next }: { button: string; next: string }) 
             type="email"
             autoComplete="email"
             inputMode="email"
+            placeholder="you@company.com"
             value={fields.email}
             onChange={(e) => set('email')(e.target.value)}
             aria-invalid={!!errors.email || undefined}
@@ -156,6 +169,7 @@ export function ContactForm({ button, next }: { button: string; next: string }) 
         <textarea
           name="message"
           rows={5}
+          placeholder="What do you want to build, and who is it for?"
           value={fields.message}
           onChange={(e) => set('message')(e.target.value)}
           aria-invalid={!!errors.message || undefined}
@@ -182,10 +196,15 @@ export function ContactForm({ button, next }: { button: string; next: string }) 
       )}
 
       <div className={styles.submit}>
-        <Button type="submit" disabled={status === 'sending'}>
+        <Button type="submit" className={styles.send} disabled={status === 'sending'}>
           {status === 'sending' ? 'Sending…' : button}
         </Button>
-        <p className="t-body t-muted">{next}</p>
+        <p className={styles.note}>
+          <ContactIcon name="lock" />
+          <span>
+            {next} <a href="/privacy">Privacy</a>
+          </span>
+        </p>
       </div>
     </form>
   );

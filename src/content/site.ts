@@ -17,7 +17,6 @@ export const site = {
     { label: 'Services', href: '#services' },
     { label: 'Process', href: '#process' },
     { label: 'Work', href: '#work' },
-    { label: 'Team', href: '#team' },
   ],
   cta: { label: 'Start a Project', href: '#contact' },
 } as const;

@@ -1,0 +1,44 @@
+.penguin {
+  --x: 0;
+  --y: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+.penguin g { transform-box: view-box; }
+
+/* Pale outline, like a sticker, so it stands out on dark and blue grounds */
+.edge { fill: #fff; stroke: #fff; stroke-width: 9; stroke-linejoin: round; }
+
+/* The nearer a part is to the viewer, the further it moves */
+.body { transform-origin: 100px 200px; transform: rotate(calc(var(--x) * 1.5deg)); }
+.scarf { transform: translate(calc(var(--x) * 2px), calc(var(--y) * 1px)); }
+.head {
+  transform-origin: 100px 145px;
+  transform: translate(calc(var(--x) * 5px), calc(var(--y) * 3px)) rotate(calc(var(--x) * 6deg));
+}
+.tuft { transform: translate(calc(var(--x) * -5px), calc(var(--y) * 3px)); }
+.face { transform-origin: 100px 95px; transform: translate(calc(var(--x) * 10px), calc(var(--y) * 7px)); }
+.cheeks { transform: translate(calc(var(--x) * 13px), calc(var(--y) * 9px)); }
+.eyes { transform: translate(calc(var(--x) * 14px), calc(var(--y) * 10px)); }
+.shine { transform: translate(calc(var(--x) * 3.5px), calc(var(--y) * 4px)); }
+.beak { transform: translate(calc(var(--x) * 20px), calc(var(--y) * 12px)); }
+
+/* The far eye gets narrower as the head turns away */
+.eyeLeft { transform-origin: 75px 87px; transform: scaleX(calc(1 + min(0, var(--x)) * .28)); }
+.eyeRight { transform-origin: 125px 87px; transform: scaleX(calc(1 - max(0, var(--x)) * .28)); }
+
+.blink { transform-origin: 100px 88px; animation: blink 5.2s infinite; }
+@keyframes blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(.08); }
+}
+.wingLeft { transform-origin: 46px 160px; animation: flap 3.6s ease-in-out infinite; }
+.wingRight { transform-origin: 154px 160px; animation: flap 3.6s ease-in-out infinite reverse; }
+@keyframes flap {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blink, .wingLeft, .wingRight { animation: none; }
+}

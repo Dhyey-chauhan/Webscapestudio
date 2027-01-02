@@ -79,8 +79,19 @@
 @media (max-width: 1099px) {
   .card { grid-template-columns: 1.3fr 1fr; }
 }
-@media (max-width: 809px), (max-height: 760px) {
-  .card { position: relative; top: auto; grid-template-columns: 1fr; }
+@media (max-width: 959px) {
+  .card { grid-template-columns: 1fr; }
+}
+/* Tablet: picture on top, text and tags side by side below */
+@media (min-width: 700px) and (max-width: 959px) {
+  .body { display: grid; grid-template-columns: 1.3fr 1fr; column-gap: 32px; }
+  .meta { grid-column: 1 / -1; }
+  .name { margin-top: 20px; }
+  .summary { grid-column: 1; }
+  .tags { grid-column: 2; grid-row: 2 / span 2; align-content: start; margin-top: 20px; padding-top: 4px; }
+}
+@media (max-width: 959px), (max-height: 760px) {
+  .card { position: relative; top: auto; }
   .body { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {

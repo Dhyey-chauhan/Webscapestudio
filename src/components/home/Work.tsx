@@ -38,7 +38,8 @@ export function Work() {
                   alt={c.card.alt}
                   width={1800}
                   height={1170}
-                  sizes="(max-width: 809px) 92vw, 60vw"
+                  quality={90}
+                  sizes="(max-width: 959px) 92vw, 60vw"
                 />
               </div>
               <div className={styles.body} data-body>

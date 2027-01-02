@@ -6,7 +6,7 @@ import styles from './Challenge.module.css';
 
 export function Challenge() {
   return (
-    <section data-ground="night" className="section">
+    <section id="challenge" data-ground="night" className="section">
       <div className="wrap">
         <div className="section-head">
           <div>

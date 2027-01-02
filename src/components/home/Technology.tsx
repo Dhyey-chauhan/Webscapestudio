@@ -7,7 +7,7 @@ import styles from './Technology.module.css';
 
 export function Technology() {
   return (
-    <section data-ground="night" className="section">
+    <section id="technology" data-ground="night" className="section">
       <div className={`wrap ${styles.layout}`}>
         <div>
           <Eyebrow dot="accent">{technology.eyebrow}</Eyebrow>

@@ -27,7 +27,7 @@ export function Deliverables({ items }: { items: Item[] }) {
               data-on={i === open || undefined}
               data-prev={i === prev || undefined}
             >
-              <Image src={item.image} alt={item.alt} width={1200} height={1410} sizes="(max-width: 1099px) 40vw, 34vw" />
+              <Image src={item.image} alt={item.alt} width={1200} height={1410} quality={90} sizes="(max-width: 1099px) 40vw, 34vw" />
             </div>
           ))}
         </div>
@@ -61,7 +61,7 @@ export function Deliverables({ items }: { items: Item[] }) {
                 <div className={styles.panelInner}>
                   <p className="t-body-l t-muted">{item.text}</p>
                   <div className={styles.inlinePicture}>
-                    <Image src={item.image} alt="" width={1200} height={1410} sizes="92vw" />
+                    <Image src={item.image} alt="" width={1200} height={1410} quality={90} sizes="92vw" />
                   </div>
                 </div>
               </div>

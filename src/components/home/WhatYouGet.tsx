@@ -6,7 +6,7 @@ import { Deliverables } from './Deliverables';
 
 export function WhatYouGet() {
   return (
-    <section data-ground="night" className="section">
+    <section id="what-you-get" data-ground="night" className="section">
       <div className="wrap">
         <div className="section-head">
           <div>

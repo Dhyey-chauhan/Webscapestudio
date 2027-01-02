@@ -6,7 +6,7 @@ import styles from './Beyond.module.css';
 
 export function Beyond() {
   return (
-    <section data-ground="paper" className="section">
+    <section id="beyond" data-ground="paper" className="section">
       <div className={`wrap ${styles.layout}`}>
         <div className={styles.intro}>
           <Eyebrow dot="accent">{beyond.eyebrow}</Eyebrow>

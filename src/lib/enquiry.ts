@@ -1,6 +1,6 @@
 // Contact form rules shared by the browser and the server. Kept free of zod so
 // the browser bundle stays small; the server re-checks with the zod schema.
-export const needs = ['Website', 'Dashboard', 'Both', 'Not sure yet'] as const;
+export const needs = ['Website', 'Dashboard', 'Website redesign', 'Custom software', 'Mobile app', 'Not sure yet'] as const;
 
 export const limits = { name: [2, 120], email: 200, message: [10, 5000] } as const;
 

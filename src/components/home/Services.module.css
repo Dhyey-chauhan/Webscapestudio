@@ -1,24 +1,42 @@
 .headingGap { margin-top: 18px; }
 
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
+/* ---------- Row of cards: swipe sideways by default ---------- */
+.rail {
+  --gap: 20px;
+  --w: min(84vw, 520px);
 }
+.row {
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.row::-webkit-scrollbar { display: none; }
+.track { position: relative; display: flex; gap: var(--gap); width: max-content; }
+
 .card {
   display: flex;
+  flex: none;
   flex-direction: column;
+  width: var(--w);
   padding: 14px;
   border-radius: 26px;
   box-shadow: inset 0 0 0 1px var(--hair);
+  scroll-snap-align: start;
 }
 .picture {
+  position: relative;
   aspect-ratio: 16 / 10.4;
   border-radius: 16px;
   overflow: hidden;
   background: var(--graphite);
 }
 .picture img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -27,15 +45,69 @@
 .card:hover .picture img { scale: 1.04; }
 
 .body {
-  display: grid;
-  gap: 14px;
-  justify-items: start;
-  padding: 28px 18px 18px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 18px 12px;
 }
-.name { margin: 10px 0 4px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-.button { margin-top: 18px; }
+.name { font-size: max(27px, calc(var(--w) * .058)); }
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 12px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
 
-@media (max-width: 809px) {
-  .grid { grid-template-columns: 1fr; }
+.marker {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 18px;
+  margin-top: 26px;
+}
+.marker > span:first-child { min-width: 5ch; }
+.bar {
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--hair);
+}
+.bar::after {
+  content: '';
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transform: scaleX(calc((1 + var(--p, 0) * 5) / 6));
+  transform-origin: left;
+}
+
+/* ---------- Pinned: scrolling down slides the cards sideways ---------- */
+@media (min-width: 1100px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  :global(.js) .rail {
+    --line: min(var(--content), 100vw - var(--gutter) * 2);
+    --text-h: 236px; /* everything in a card except its picture */
+    --w-max: calc((var(--line) - var(--gap)) / 2);
+    /* as tall as the window allows, but never wider than two per row */
+    --h: min(100svh - var(--header) - 84px, (var(--w-max) - 28px) * .65 + var(--text-h) + 28px);
+    --w: clamp(520px, (var(--h) - var(--text-h) - 28px) / .65 + 28px, var(--w-max));
+    --pin: calc(var(--h) + 44px);
+    --pace: .45; /* page scroll needed per pixel of sideways travel */
+    height: calc(var(--pin) + (var(--w) * 6 + var(--gap) * 5 - var(--line)) * var(--pace));
+  }
+  :global(.js) .pin {
+    position: sticky;
+    top: calc(var(--header) + (100svh - var(--header) - var(--pin)) / 2);
+    height: var(--pin);
+  }
+  :global(.js) .row { margin: 0; padding: 0; overflow: visible; }
+  :global(.js) .track { transform: translate3d(var(--x, 0), 0, 0); will-change: transform; }
+  :global(.js) .card { height: var(--h); }
+  :global(.js) .picture { flex: 1; min-height: 0; aspect-ratio: auto; }
+  :global(.js) .body { flex: none; height: var(--text-h); }
 }

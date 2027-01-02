@@ -19,8 +19,8 @@ export const concepts = [
     tags: ['UI/UX', 'Web Design', 'Responsive Experience'],
     tone: 'white',
     card: {
-      src: `${base('modern-business-website')}/card.avif`,
-      alt: 'Modern Business Website concept: landing page in a browser window',
+      src: `${base('modern-business-website')}/featured-hd.avif`,
+      alt: 'Modern Business Website concept: a property website with a large photo of a modern house',
     },
     screens: [
       { src: `${base('modern-business-website')}/screen-01.avif`, shape: 'tall', alt: 'Modern Business Website concept: home page and feature cards' },
@@ -37,8 +37,8 @@ export const concepts = [
     tags: ['UI/UX', 'Data Visualization', 'Dashboard Design'],
     tone: 'night',
     card: {
-      src: `${base('business-analytics-dashboard')}/card.avif`,
-      alt: 'Business Analytics Dashboard concept: overview screen with charts',
+      src: `${base('business-analytics-dashboard')}/featured-hd.avif`,
+      alt: 'Business Analytics Dashboard concept: an invoices screen with totals, charts and payment details',
     },
     screens: [
       { src: `${base('business-analytics-dashboard')}/screen-01.avif`, shape: 'wide', alt: 'Business Analytics Dashboard concept: dark overview' },
@@ -55,8 +55,8 @@ export const concepts = [
     tags: ['Research', 'UI/UX', 'Product Thinking'],
     tone: 'accent',
     card: {
-      src: `${base('custom-digital-experience')}/card.avif`,
-      alt: 'Custom Digital Experience concept: product page and mobile app',
+      src: `${base('custom-digital-experience')}/featured-hd.avif`,
+      alt: 'Custom Digital Experience concept: a person at a desk viewing a website on a laptop',
     },
     screens: [
       { src: `${base('custom-digital-experience')}/screen-01.avif`, shape: 'tall', alt: 'Custom Digital Experience concept: onboarding screens' },

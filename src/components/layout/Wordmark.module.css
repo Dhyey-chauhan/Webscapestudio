@@ -10,16 +10,8 @@
   white-space: nowrap;
 }
 
-/* Four small tiles, echoing the hero wall and the loader */
 .mark {
-  display: grid;
-  grid-template-columns: repeat(2, 8px);
-  gap: 3px;
+  flex: none;
+  width: 36px;
+  height: 28px;
 }
-.mark span {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: currentColor;
-}
-.mark span:nth-child(2) { background: var(--accent); }

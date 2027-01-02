@@ -6,7 +6,7 @@ import styles from './Why.module.css';
 
 export function Why() {
   return (
-    <section data-ground="paper" className="section">
+    <section id="why" data-ground="paper" className="section">
       <div className="wrap">
         <div className="section-head">
           <div>
